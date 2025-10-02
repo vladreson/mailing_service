@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1>Добро пожаловать в сервис рассылок!</h1>
+
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card text-white bg-primary">
+                    <div class="card-body">
+                        <h5 class="card-title">Всего рассылок</h5>
+                        <p class="card-text display-4">{{ total_mailings }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-success">
+                    <div class="card-body">
+                        <h5 class="card-title">Активные рассылки</h5>
+                        <p class="card-text display-4">{{ active_mailings }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-info">
+                    <div class="card-body">
+                        <h5 class="card-title">Уникальные клиенты</h5>
+                        <p class="card-text display-4">{{ unique_clients }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if user.is_authenticated %}
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                    <a href="{% url 'mailing:mailing_list' %}" class="btn btn-primary me-md-2">Мои рассылки</a>
+                    <a href="{% url 'mailing:client_list' %}" class="btn btn-success me-md-2">Мои клиенты</a>
+                    <a href="{% url 'mailing:message_list' %}" class="btn btn-info me-md-2">Мои сообщения</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="row mt-4">
+            <div class="col-md-12 text-center">
+                <p>Для работы с сервисом необходимо <a href="{% url 'users:register' %}">зарегистрироваться</a> или <a href="{% url 'users:login' %}">войти</a>.</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
